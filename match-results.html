@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление результатов матча - MLBB Rating</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/form.css">
+    <!-- Защита от сохранения -->
+    <script>
+        // Отключение правой кнопки мыши
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение выделения текста
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение перетаскивания изображений
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение клавиш Ctrl+S, Ctrl+U, F12 и других
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S (сохранение)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+U (просмотр исходного кода)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+I (инструменты разработчика)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+J (консоль JavaScript)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // F12 (инструменты разработчика)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+A (выделение всего)
+            if (e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Отключение перетаскивания элементов
+        document.ondragstart = function() { return false; };
+        
+        // Отключение выбора текста через CSS
+        document.body.style.userSelect = 'none';
+        document.body.style.webkitUserSelect = 'none';
+        document.body.style.mozUserSelect = 'none';
+        document.body.style.msUserSelect = 'none';
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Платформа рейтинга игроков Mobile Legends: Bang Bang</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="index.html#pts-system">PTS-система</a></li>
+                    <li><a href="index.html#leagues">Лиги</a></li>
+                    <li><a href="match-results.html" class="active">Добавить результат</a></li>
+                    <li><a href="players.html">Рейтинг</a></li>
+                    <li><a href="about.html">О платформе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <div class="container">
+                <h2>Добавление результатов матча</h2>
+                <p>Загрузите скриншоты результатов матча для подтверждения</p>
+                
+                <form id="match-result-form" class="result-form">
+                    <div class="form-group">
+                        <label for="match-type">Тип матча:</label>
+                        <select id="match-type" name="match-type" required>
+                            <option value="">Выберите тип матча</option>
+                            <option value="ranked">Рейтинговый</option>
+                            <option value="tournament">Турнирный</option>
+                            <option value="custom">Пользовательский</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="team-name">Название вашей команды:</label>
+                        <input type="text" id="team-name" name="team-name" placeholder="Введите название команды" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="match-result">Результат:</label>
+                            <select id="match-result" name="match-result" required>
+                                <option value="">Выберите результат</option>
+                                <option value="win">Победа</option>
+                                <option value="loss">Поражение</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="opponent-team">Команда соперника:</label>
+                            <input type="text" id="opponent-team" name="opponent-team" placeholder="Введите название команды соперника" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="opponent-league">Лига соперника:</label>
+                        <select id="opponent-league" name="opponent-league" required>
+                            <option value="">Выберите лигу соперника</option>
+                            <option value="iron">Iron</option>
+                            <option value="bronze">Bronze</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="platinum">Platinum</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="mystic">Mystic</option>
+                            <option value="mythic">Mythic</option>
+                            <option value="immortal">Mythical Immortal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player-stats">Ваша статистика в матче:</label>
+                        <div class="stats-inputs">
+                            <div class="stat-input">
+                                <label for="kills">Убийства:</label>
+                                <input type="number" id="kills" name="kills" min="0" value="0">
+                            </div>
+                            <div class="stat-input">
+                                <label for="deaths">Смерти:</label>
+                                <input type="number" id="deaths" name="deaths" min="0" value="0">
+                            </div>
+                            <div class="stat-input">
+                                <label for="assists">Помощь:</label>
+                                <input type="number" id="assists" name="assists" min="0" value="0">
+                            </div>
+                            <div class="stat-input">
+                                <label for="damage">Урон:</label>
+                                <input type="number" id="damage" name="damage" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="screenshot">Скриншот результатов:</label>
+                        <input type="file" id="screenshot" name="screenshot" accept="image/*" required>
+                        <p class="help-text">Загрузите скриншот финальной таблицы результатов матча</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="match-link">Ссылка на запись матча (опционально):</label>
+                        <input type="url" id="match-link" name="match-link" placeholder="https://...">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Отправить результаты</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Платформа рейтинга MLBB. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/form.js"></script>
+</body>
+</html>

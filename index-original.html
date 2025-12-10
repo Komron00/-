@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Skill Rating Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Платформа рейтинга игроков Mobile Legends: Bang Bang</h1>
+            <nav>
+                <ul>
+                    <li><a href="#pts-system">PTS-система</a></li>
+                    <li><a href="#leagues">Лиги</a></li>
+                    <li><a href="players.html">Рейтинг</a></li>
+                    <li><a href="about.html">О платформе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Современная система рейтинга игроков MLBB</h2>
+                <p>Точный числовой показатель уровня игрока с визуальной градацией для удобства восприятия</p>
+                <div class="hero-buttons">
+                    <a href="match-results.html" class="btn primary">Добавить результат матча</a>
+                    <a href="players.html" class="btn secondary">Посмотреть рейтинг</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="pts-system" class="pts-section">
+            <div class="container">
+                <h2>PTS-система рейтинга</h2>
+                <p>Числовой показатель уровня игрока на основе результатов матчей и персональной эффективности</p>
+                
+                <div class="points-info">
+                    <div class="point-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Победа">
+                        </div>
+                        <h3>Победа</h3>
+                        <p>+20–35 PTS</p>
+                    </div>
+                    <div class="point-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Поражение">
+                        </div>
+                        <h3>Поражение</h3>
+                        <p>-15–25 PTS</p>
+                    </div>
+                </div>
+                
+                <h3>Коэффициенты расчета:</h3>
+                <ul>
+                    <li>Уровень соперника</li>
+                    <li>Разрыв по очкам</li>
+                    <li>Performance Score (K/D Impact)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="performance-score" class="performance-section">
+            <div class="container">
+                <h2>Performance Score (K/D Impact)</h2>
+                <p>Комплексный показатель эффективности игрока в матче</p>
+                
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="KDA">
+                        </div>
+                        <h3>KDA</h3>
+                        <p>Убийства/Смерти/Помощь</p>
+                    </div>
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="KP">
+                        </div>
+                        <h3>KP</h3>
+                        <p>Участие в убийствах</p>
+                    </div>
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1551817958-d9d86fb29431?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Урон">
+                        </div>
+                        <h3>Урон</h3>
+                        <p>Нанесённый урон по вражеской команде</p>
+                    </div>
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Объекты">
+                        </div>
+                        <h3>Объекты</h3>
+                        <p>Урон по строениям и целям</p>
+                    </div>
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Фарм">
+                        </div>
+                        <h3>Фарм</h3>
+                        <p>Золотой перефарм</p>
+                    </div>
+                    <div class="metric-item">
+                        <div class="icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Тимфайты">
+                        </div>
+                        <h3>Тимфайты</h3>
+                        <p>Участие в командных боях</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="leagues" class="leagues-section">
+            <div class="container">
+                <h2>Лиги и уровни рейтинга</h2>
+                <p>Система лиг основана на вашем PTS, а не на официальном MMR</p>
+                
+                <div class="leagues-container">
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Iron">
+                        </div>
+                        <h3>Iron</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Bronze">
+                        </div>
+                        <h3>Bronze</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1551817958-d9d86fb29431?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Silver">
+                        </div>
+                        <h3>Silver</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Gold">
+                        </div>
+                        <h3>Gold</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Platinum">
+                        </div>
+                        <h3>Platinum</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Diamond">
+                        </div>
+                        <h3>Diamond</h3>
+                        <p>1–3</p>
+                    </div>
+                    <div class="league-tier special">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1551817958-d9d86fb29431?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Mystic">
+                        </div>
+                        <h3>Mystic</h3>
+                    </div>
+                    <div class="league-tier special">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Mythic">
+                        </div>
+                        <h3>Mythic</h3>
+                    </div>
+                    <div class="league-tier special">
+                        <div class="league-icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Mythical Immortal">
+                        </div>
+                        <h3>Mythical Immortal</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="matches" class="matches-section">
+            <div class="container">
+                <h2>Система матчей вне MLBB</h2>
+                <p>Матчмейкинг через сервера для организации турниров и сетов</p>
+                
+                <div class="match-options">
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Discord-бот">
+                        </div>
+                        <h3>Вариант A: Discord-бот</h3>
+                        <ul>
+                            <li>Поиск команды через бота</li>
+                            <li>Создание lobby в MLBB</li>
+                            <li>Загрузка скриншотов результатов</li>
+                            <li>Подтверждение админами или парсером</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="API сбор статистики">
+                        </div>
+                        <h3>Вариант B: API сбор статистики</h3>
+                        <ul>
+                            <li>Parsing скриншотов через OCR</li>
+                            <li>Неофициальные API (с риском для аккаунтов)</li>
+                            <li>Подключение через Karl API аналоги</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="stats-section">
+            <div class="container">
+                <h2>История матчей и статистика</h2>
+                <p>Подробная аналитика по каждому игроку и команде</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="KDA">
+                        </div>
+                        <h3>KDA</h3>
+                        <p>Соотношение убийств, смертей и помощи</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Winrate">
+                        </div>
+                        <h3>Winrate</h3>
+                        <p>Процент побед за определенный период</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://images.unsplash.com/photo-1551817958-d9d86fb29431?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="MVP">
+                        </div>
+                        <h3>MVP</h3>
+                        <p>Количество лучших игроков матча</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Форма">
+                        </div>
+                        <h3>Форма</h3>
+                        <p>Динамика последних матчей</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Платформа рейтинга MLBB. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

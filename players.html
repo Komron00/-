@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика игроков - MLBB Skill Rating Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Защита от сохранения -->
+    <script>
+        // Отключение правой кнопки мыши
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение выделения текста
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение перетаскивания изображений
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение клавиш Ctrl+S, Ctrl+U, F12 и других
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S (сохранение)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+U (просмотр исходного кода)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+I (инструменты разработчика)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+J (консоль JavaScript)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // F12 (инструменты разработчика)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+A (выделение всего)
+            if (e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Отключение перетаскивания элементов
+        document.ondragstart = function() { return false; };
+        
+        // Отключение выбора текста через CSS
+        document.body.style.userSelect = 'none';
+        document.body.style.webkitUserSelect = 'none';
+        document.body.style.mozUserSelect = 'none';
+        document.body.style.msUserSelect = 'none';
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Платформа рейтинга игроков Mobile Legends: Bang Bang</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="index.html#pts-system">PTS-система</a></li>
+                    <li><a href="index.html#leagues">Лиги</a></li>
+                    <li><a href="match-results.html">Добавить результат</a></li>
+                    <li><a href="players.html" class="active">Рейтинг</a></li>
+                    <li><a href="about.html">О платформе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Рейтинг лучших игроков MLBB</h2>
+                <p>Статистика и достижения топовых игроков платформы</p>
+            </div>
+        </section>
+
+        <section class="leaderboard-section">
+            <div class="container">
+                <h2>Таблица лидеров</h2>
+                <p>Лучшие игроки по версии нашей платформы рейтинга</p>
+                
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <div class="rank">Место</div>
+                        <div class="player">Игрок</div>
+                        <div class="pts">PTS</div>
+                        <div class="league">Лига</div>
+                        <div class="winrate">Winrate</div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="rank">1</div>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Игрок">
+                            </div>
+                            <div class="player-info">
+                                <h3>ProGamer99</h3>
+                                <p>Legend</p>
+                            </div>
+                        </div>
+                        <div class="pts">2450</div>
+                        <div class="league mythic">Mythic</div>
+                        <div class="winrate">68%</div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="rank">2</div>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Игрок">
+                            </div>
+                            <div class="player-info">
+                                <h3>MLBBMaster</h3>
+                                <p>EpicPlayer</p>
+                            </div>
+                        </div>
+                        <div class="pts">2380</div>
+                        <div class="league mythic">Mythic</div>
+                        <div class="winrate">72%</div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="rank">3</div>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Игрок">
+                            </div>
+                            <div class="player-info">
+                                <h3>ShadowFighter</h3>
+                                <p>NinjaStyle</p>
+                            </div>
+                        </div>
+                        <div class="pts">2320</div>
+                        <div class="league mythic">Mythic</div>
+                        <div class="winrate">65%</div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="rank">4</div>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Игрок">
+                            </div>
+                            <div class="player-info">
+                                <h3>QueenOfMLBB</h3>
+                                <p>RoyalGamer</p>
+                            </div>
+                        </div>
+                        <div class="pts">2280</div>
+                        <div class="league mythic">Mythic</div>
+                        <div class="winrate">70%</div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="rank">5</div>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Игрок">
+                            </div>
+                            <div class="player-info">
+                                <h3>DragonSlayer</h3>
+                                <p>FireBreath</p>
+                            </div>
+                        </div>
+                        <div class="pts">2240</div>
+                        <div class="league immortal">Immortal</div>
+                        <div class="winrate">67%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <h2>Статистика игроков</h2>
+                <p>Подробная аналитика по ключевым метрикам</p>
+                
+                <div class="stats-charts">
+                    <div class="chart-container">
+                        <h3>Распределение лиг</h3>
+                        <div class="chart-placeholder">
+                            <p>Диаграмма распределения игроков по лигам</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Средний Winrate по лигам</h3>
+                        <div class="chart-placeholder">
+                            <p>График среднего процента побед по лигам</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Платформа рейтинга MLBB. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

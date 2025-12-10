@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О платформе - MLBB Skill Rating Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Защита от сохранения -->
+    <script>
+        // Отключение правой кнопки мыши
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение выделения текста
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение перетаскивания изображений
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Отключение клавиш Ctrl+S, Ctrl+U, F12 и других
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S (сохранение)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+U (просмотр исходного кода)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+I (инструменты разработчика)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+J (консоль JavaScript)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // F12 (инструменты разработчика)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+A (выделение всего)
+            if (e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Отключение перетаскивания элементов
+        document.ondragstart = function() { return false; };
+        
+        // Отключение выбора текста через CSS
+        document.body.style.userSelect = 'none';
+        document.body.style.webkitUserSelect = 'none';
+        document.body.style.mozUserSelect = 'none';
+        document.body.style.msUserSelect = 'none';
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Платформа рейтинга игроков Mobile Legends: Bang Bang</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="index.html#pts-system">PTS-система</a></li>
+                    <li><a href="index.html#leagues">Лиги</a></li>
+                    <li><a href="match-results.html">Добавить результат</a></li>
+                    <li><a href="players.html">Рейтинг</a></li>
+                    <li><a href="about.html" class="active">О платформе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>О нашей платформе рейтинга игроков MLBB</h2>
+                <p>Современная система оценки навыков игроков для повышения конкурентоспособности и честности</p>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <h2>Наша миссия</h2>
+                <p>Мы стремимся создать справедливую и прозрачную систему рейтинга игроков Mobile Legends: Bang Bang, которая будет отражать реальный уровень мастерства каждого игрока.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Точность</h3>
+                        <p>Наши алгоритмы обеспечивают высокую точность оценки игровых навыков на основе множества факторов.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Прозрачность</h3>
+                        <p>Все параметры расчета рейтинга открыты и понятны каждому пользователю платформы.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Справедливость</h3>
+                        <p>Система учитывает уровень соперников и другие важные факторы для объективной оценки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="container">
+                <h2>Наша команда</h2>
+                <p>Профессионалы, которые работают над улучшением игрового опыта для сообщества MLBB.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Член команды">
+                        </div>
+                        <h3>Александр Петров</h3>
+                        <p>Основатель и технический директор</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Член команды">
+                        </div>
+                        <h3>Мария Иванова</h3>
+                        <p>Аналитик данных и балансировщик</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Член команды">
+                        </div>
+                        <h3>Дмитрий Сидоров</h3>
+                        <p>Разработчик алгоритмов</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <h2>Свяжитесь с нами</h2>
+                <p>Есть вопросы или предложения? Мы всегда рады обратной связи!</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>Email</h3>
+                        <p>support@mlbb-rating.com</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h3>Discord</h3>
+                        <p>MLBB-Rating Community</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h3>Telegram</h3>
+                        <p>@mlbb_rating_support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Платформа рейтинга MLBB. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

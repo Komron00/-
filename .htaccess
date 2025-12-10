@@ -1,0 +1,26 @@
+# Защита от сохранения и копирования
+# Отключение хотлинкинга изображений
+RewriteEngine on
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?localhost [NC]
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?127.0.0.1 [NC]
+RewriteRule \.(jpg|jpeg|png|gif|bmp|svg|ico)$ - [NC,F,L]
+
+# Отключение доступа к исходным файлам
+<FilesMatch "\.(css|js)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Отключение кэширования для предотвращения сохранения
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+</IfModule>
+
+# Отключение доступа к файлам конфигурации
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|inc|bak|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
